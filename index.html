@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/bust-club/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>browser-casino</title>
+    <script>
+      const storedTheme = localStorage.getItem("theme");
+      const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      const shouldUseDark =
+        storedTheme === "dark" ||
+        ((storedTheme === "system" || !storedTheme) && systemPrefersDark);
+
+      if (shouldUseDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    </script>
+    <script type="module" crossorigin src="/bust-club/assets/index-D-qH2yzp.js"></script>
+    <link rel="stylesheet" crossorigin href="/bust-club/assets/index-BPMjfjII.css">
+  </head>
+  <body>
+    <div id="app">
+  <main class="page">
+    <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    
+    <h1>Browser Casino</h1>
+    <p>Choose a starting bankroll and press Start Session.</p>
+
+    <form id="bankroll-form">
+      <fieldset>
+        <legend>Starting Bankroll</legend>
+
+        <label>
+          <input type="radio" name="bankroll" value="100" checked />
+          $100
+        </label>
+
+        <label>
+          <input type="radio" name="bankroll" value="1000" />
+          $1,000
+        </label>
+
+        <label>
+          <input type="radio" name="bankroll" value="10000" />
+          $10,000
+        </label>
+
+        <label>
+          <input type="radio" name="bankroll" value="100000" />
+          $100,000
+        </label>
+
+        <label>
+          <input type="radio" name="bankroll" value="custom" />
+          Custom
+        </label>
+      </fieldset>
+
+      <label for="custom-amount">
+        Custom amount
+        <input
+          type="number"
+          id="custom-amount"
+          name="custom-amount"
+          min="1"
+          max="999999999999"
+          step="1"
+          placeholder="e.g. 2000"
+        />
+        <span id="custom-amount-error" class="field-error" role="alert"></span>
+      </label>
+
+      <button type="submit" id="start-button" class="primary-button">Start Session</button>
+    </form>
+  </main>
+</div>
+  </body>
+</html>
